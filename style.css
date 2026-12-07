@@ -1,0 +1,399 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7f7f7;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.5;
+    border-top: 5px solid #7e7e7e;
+}
+
+/* Основной контейнер по центру */
+.wrapper {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 20px 15px 40px;
+}
+
+/* 1. ШАПКА (CSS Grid: 2 колонки) */
+.top-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: 700;
+    color: #777;
+    letter-spacing: 1px;
+}
+
+.logo-box {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #29c5e6;
+}
+
+.search-form {
+    display: grid;
+    grid-template-columns: 160px 42px;
+}
+
+.search-form input {
+    padding: 7px 10px;
+    border: 1px solid #ddd;
+    background: #f0f0f0;
+    color: #666;
+    outline: none;
+}
+
+.search-form button {
+    background-color: #29c5e6;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background-color: #1eb0cf;
+}
+
+/* 2. НАВИГАЦИЯ (CSS Grid: 8 равных колонок) */
+.main-nav {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    background-color: #efefef;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.main-nav a {
+    padding: 12px 5px;
+    text-decoration: none;
+    color: #777;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    background-color: #29c5e6;
+    color: #fff;
+}
+
+/* 3. ГЛАВНЫЙ БАННЕР */
+.hero {
+    display: grid;
+    align-items: center;
+    height: 260px;
+    padding: 0 40px;
+    background: linear-gradient(rgba(60, 60, 60, 0.72), rgba(60, 60, 60, 0.72)),
+                url('https://unsplash.com') center/cover;
+    color: #fff;
+}
+
+.hero h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    font-size: 15px;
+    color: #e2e2e2;
+}
+
+/* 4. ПОЛОСА С 4 ВКЛАДКАМИ (CSS Grid: 4 колонки) */
+.tabs-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background-color: #efefef;
+    border: 1px solid #e0e0e0;
+    border-top: none;
+    padding: 12px 15px;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.tab {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.tab-num {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    background-color: #8f8f8f;
+    color: #fff;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.tab-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #777;
+}
+
+.tab.active .tab-num {
+    background-color: #29c5e6;
+}
+
+.tab.active .tab-text {
+    color: #29c5e6;
+}
+
+/* Заголовки секций с бирюзовым квадратом */
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #555;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.sq {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: #29c5e6;
+}
+
+/* 5. БЛОК ИЗ 2 КОЛОНОК (CSS Grid) */
+.grid-2-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.media-block {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 15px;
+}
+
+.media-block img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+    padding: 2px;
+    background: #fff;
+}
+
+.quote {
+    font-style: italic;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.author {
+    font-weight: 700;
+    color: #333;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 10px;
+    color: #555;
+    text-decoration: underline;
+    font-size: 12px;
+}
+
+.read-more:hover {
+    color: #29c5e6;
+}
+
+/* 6. БЛОК ИЗ 3 КОЛОНОК (CSS Grid) */
+.grid-3-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.team-list {
+    display: grid;
+    gap: 12px;
+}
+
+.team-member {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.team-member img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+.team-member h4 {
+    font-size: 11px;
+    color: #444;
+}
+
+.team-member p {
+    font-size: 11px;
+    color: #777;
+}
+
+/* 7. OUR CLIENTS (CSS Grid: 6 колонок) */
+.clients-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    align-items: center;
+    text-align: center;
+    padding-top: 10px;
+}
+
+.client-logo {
+    padding: 15px 5px;
+    background: #efefef;
+    color: #999;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border: 1px solid #e5e5e5;
+}
+
+.client-logo span {
+    font-weight: 300;
+}
+
+/* 8. ПОДВАЛ (FOOTER) (CSS Grid: 4 колонки) */
+.main-footer {
+    background-color: #7e7e7e;
+    color: #dbdbdb;
+    padding: 25px 15px;
+    font-size: 11px;
+}
+
+.footer-container {
+    max-width: 980px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.2fr 1.5fr;
+    gap: 25px;
+}
+
+.footer-col h3 {
+    color: #fff;
+    font-size: 13px;
+    border-bottom: 1px solid #969696;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+
+.date {
+    display: inline-block;
+    color: #b8b8b8;
+    text-decoration: underline;
+    margin-bottom: 5px;
+}
+
+.sitemap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.sitemap-grid a {
+    color: #dbdbdb;
+    text-decoration: none;
+}
+
+.sitemap-grid a:hover {
+    text-decoration: underline;
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 30px);
+    gap: 8px;
+}
+
+.soc-btn {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.tw { background: #29c5e6; }
+.fb { background: #3b5998; }
+.gp { background: #d34836; }
+.vm { background: #44bbff; }
+.yt { background: #cc181e; }
+.in { background: #0077b5; }
+
+.footer-brand {
+    text-align: right;
+    align-self: center;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.footer-logo .logo-box {
+    border-color: #fff;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .main-nav {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .tabs-bar,
+    .grid-2-cols,
+    .grid-3-cols,
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+    .clients-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-brand {
+        text-align: left;
+    }
+}
